@@ -197,6 +197,12 @@ main(int argc, char *argv[])
 {
     GREATEST_MAIN_BEGIN();
 
+    const curl_version_info_data *curl_info =
+        curl_version_info(CURLVERSION_NOW);
+
+    printf("\e[0;102m\e[1;30m  LIBCURL VERSION:  I: %s  L: %s  \e[0m\n",
+           LIBCURL_VERSION, curl_info->version);
+
     CLIENT = discord_from_json("test_config.json");
     assert(CLIENT != NULL && "Couldn't initialize client");
 
